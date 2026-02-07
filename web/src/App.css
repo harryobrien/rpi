@@ -1,0 +1,395 @@
+#root {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.container {
+  background: rgb(255, 255, 255);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.reading-label,
+.latest-label,
+.prediction-label,
+.prediction-confidence {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.reading-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.latest-value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.card-time,
+.latest-time,
+.prediction-time {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.latest-time,
+.prediction-time {
+  font-size: 12px;
+}
+
+.card-header,
+.latest-reading-header,
+.prediction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(196, 207, 210, 0.3);
+}
+
+.latest-reading-header,
+.prediction-header {
+  margin-bottom: 20px;
+}
+
+.latest-reading-header h2,
+.prediction-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.reading-item,
+.latest-data,
+.prediction-outlook,
+.prediction-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prediction-outlook,
+.prediction-detail {
+  gap: 4px;
+}
+
+.prediction-detail {
+  text-align: center;
+}
+
+.card {
+  background: rgba(183, 188, 189, 0.1);
+  border: 1px solid rgba(196, 207, 210, 0.3);
+  padding: 16px;
+}
+
+.card {
+  margin-bottom: 12px;
+}
+
+.refresh-indicator {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.progress-bar {
+  width: 80px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #000000 0%, #373737 100%);
+  transition: width 0.05s linear;
+}
+
+.subtitle {
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 32px;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.info {
+  background: rgba(183, 188, 189, 0.1);
+  border: 1px solid rgba(196, 207, 210, 0.3);
+  color: #000000;
+  padding: 12px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.error {
+  background: rgba(255, 82, 82, 0.2);
+  border: 1px solid rgba(255, 82, 82, 0.5);
+  color: #ff5252;
+  padding: 12px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.readings-container {
+  margin-top: 24px;
+}
+
+.readings-container h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.latest-reading {
+  margin-top: 32px;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.05) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.latest-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.latest-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.latest-icon,
+.prediction-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.latest-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+}
+
+.prediction-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  font-size: 32px;
+}
+
+.temperature-icon {
+  background: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+}
+
+.humidity-icon {
+  background: rgba(52, 152, 219, 0.15);
+  color: #3498db;
+}
+
+.pressure-icon {
+  background: rgba(155, 89, 182, 0.15);
+  color: #9b59b6;
+}
+
+.gas-icon {
+  background: rgba(243, 156, 18, 0.15);
+  color: #f39c12;
+}
+
+.rain-icon {
+  background: rgba(26, 188, 156, 0.15);
+  color: #1abc9c;
+}
+
+.raining-icon {
+  background: rgba(44, 62, 80, 0.15);
+  color: #2c3e50;
+}
+
+.raining-icon.raining-yes {
+  background: rgba(52, 152, 219, 0.15);
+  color: #3498db;
+}
+
+.raining-icon.raining-no {
+  background: rgba(241, 196, 15, 0.15);
+  color: #f1c40f;
+}
+
+.prediction-section {
+  margin-top: 24px;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.05) 0%, rgba(155, 89, 182, 0.08) 100%);
+  border: 1px solid rgba(52, 152, 219, 0.2);
+}
+
+.prediction-section.prediction-loading {
+  opacity: 0.7;
+}
+
+.prediction-content {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.prediction-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.prediction-icon.rain_likely,
+.prediction-icon.storm_likely {
+  background: rgba(52, 152, 219, 0.15);
+  color: #3498db;
+}
+
+.prediction-icon.sunny {
+  background: rgba(241, 196, 15, 0.15);
+  color: #f1c40f;
+}
+
+.prediction-icon.cloudy {
+  background: rgba(149, 165, 166, 0.15);
+  color: #95a5a6;
+}
+
+.prediction-outlook-text {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.prediction-details {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+}
+
+.prediction-value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.prediction-value .rain-yes {
+  color: #3498db;
+}
+
+.prediction-value .rain-no {
+  color: #f1c40f;
+}
+
+.charts-container {
+  margin-top: 32px;
+}
+
+.charts-container h2 {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #000;
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-family: monospace;
+}
+
+.recharts-tooltip-wrapper {
+  font-family: monospace;
+}
+
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .latest-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .prediction-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .prediction-details {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .latest-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .card-header,
+  .latest-reading-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

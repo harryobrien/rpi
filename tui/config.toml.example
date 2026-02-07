@@ -1,0 +1,7 @@
+[azure]
+hostname = "your-iothub-name.azure-devices.net"
+device_id = "your-device-id"
+device_key = "your-device-key-base64"
+
+[model]
+path = "./models/weather_model.tflite"

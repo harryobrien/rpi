@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Setup - Atmospheric Monitor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: monospace;
+            background: linear-gradient(135deg, #ebeede 0%, #d7d8d1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #000000;
+        }
+        .container {
+            background: rgb(255, 255, 255);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: left;
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+        .subtitle {
+            text-align: left;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        select, input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgb(0, 0, 0);
+            background: rgba(255, 255, 255, 0.1);
+            color: black;
+            font-size: 16px;
+            transition: border-color 0.2s, background 0.2s;
+            font-family: monospace;
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: #000000;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        select option {
+            background: #1a1a2e;
+            color: black;
+        }
+        .manual-ssid {
+            margin-top: 8px;
+        }
+        .manual-toggle {
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #000000 0%, #373737 100%);
+            color: #fff;    
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .signal {
+            float: right;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+        }
+        .error {
+            background: rgba(255, 82, 82, 0.2);
+            border: 1px solid rgba(255, 82, 82, 0.5);
+            color: #ff5252;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .info {
+            background: rgba(183, 188, 189, 0.1);
+            border: 1px solid rgba(196, 207, 210, 0.3);
+            color: #000000;
+            padding: 12px;
+            margin-top: 20px;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        input::placeholder {
+            font-family: monospace;
+        }
+
+        input:-ms-input-placeholder {
+            font-family: monospace;
+        }
+
+        input::-ms-input-placeholder {
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WiFi Setup</h1>
+        <p class="subtitle">Configure your Atmospheric Monitoring Station</p>
+        
+        {{ERROR_MESSAGE}}
+        
+        <form method="POST" action="/connect" id="wifi-form">
+            <div class="form-group">
+                <label for="ssid-select">Select Network</label>
+                <select name="ssid" id="ssid-select">
+                    {{NETWORK_OPTIONS}}
+                </select>
+                <span class="manual-toggle" onclick="toggleManual()">Enter network name manually</span>
+            </div>
+            
+            <div class="form-group manual-ssid hidden" id="manual-ssid">
+                <label for="ssid-manual">Network Name (SSID)</label>
+                <input type="text" name="ssid_manual" id="ssid-manual" placeholder="Enter network name">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" placeholder="Enter WiFi password">
+            </div>
+            
+            <button type="submit">Connect</button>
+        </form>
+        
+        <div class="info">
+            After connecting, this setup page will no longer be available.
+        </div>
+    </div>
+    
+    <script>
+        let useManual = false;
+        
+        function toggleManual() {
+            useManual = !useManual;
+            const selectGroup = document.getElementById('ssid-select').parentElement;
+            const manualGroup = document.getElementById('manual-ssid');
+            const select = document.getElementById('ssid-select');
+            const manualInput = document.getElementById('ssid-manual');
+            
+            if (useManual) {
+                manualGroup.classList.remove('hidden');
+                select.disabled = true;
+                manualInput.required = true;
+            } else {
+                manualGroup.classList.add('hidden');
+                select.disabled = false;
+                manualInput.required = false;
+                manualInput.value = '';
+            }
+        }
+        
+        document.getElementById('wifi-form').addEventListener('submit', function(e) {
+            const select = document.getElementById('ssid-select');
+            const manual = document.getElementById('ssid-manual');
+            
+            if (useManual && manual.value.trim()) {
+                select.disabled = true;
+                select.name = '';
+                manual.name = 'ssid';
+            } else {
+                manual.name = '';
+                select.disabled = false;
+                select.name = 'ssid';
+            }
+        });
+    </script>
+</body>
+</html>

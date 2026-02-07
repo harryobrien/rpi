@@ -1,0 +1,20 @@
+[Unit]
+Description=Kiosk Application
+After=multi-user.target
+Conflicts=getty@tty1.service
+[Service]
+Type=simple
+ExecStartPre=+/bin/sh -c 'printf "\033]P01f1f1f\033]P1f44747\033]P2608b4e\033]P3dcdcaa\033]P4569cd6\033]P5c678dd\033]P656b6c2\033]P7d4d4d4\033]P8808080\033]P9f44747\033]PA608b4e\033]PBdcdca>
+ExecStartPre=+/bin/dmesg -n 1
+ExecStartPre=/bin/sleep 10
+ExecStart=/home/rpi/rpi-tui/target/debug/rpi-tui
+StandardInput=tty
+StandardOutput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+Restart=always
+RestartSec=5
+User=root
+[Install]
+WantedBy=multi-user.target

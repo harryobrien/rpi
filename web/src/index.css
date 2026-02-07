@@ -1,0 +1,89 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-family: monospace;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #000000;
+  background: linear-gradient(135deg, #ebeede 0%, #d7d8d1 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+a {
+  font-weight: 500;
+  color: #000000;
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #373737;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+p {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: #000000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  border: none;
+  font-family: monospace;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgb(0, 0, 0);
+  background: rgba(255, 255, 255, 0.1);
+  color: black;
+  font-size: 16px;
+  transition: border-color 0.2s, background 0.2s;
+  font-family: monospace;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #000000;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+input::placeholder {
+  font-family: monospace;
+}
